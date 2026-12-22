@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrioTask</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0b10">
+<meta name="description" content="Tareas, proyectos y dinero de todos tus negocios en un solo panel. Sin cuentas, pago único.">
+<meta property="og:type" content="website"><meta property="og:title" content="BrioTask · Todos tus proyectos. Un solo núcleo.">
+<meta property="og:description" content="Tareas, proyectos y dinero de todos tus negocios en un solo panel. Sin cuentas, pago único de 19 €.">
+<meta property="og:image" content="https://briotask.es/og.png"><meta property="og:url" content="https://briotask.es/"><link rel="canonical" href="https://briotask.es/"><meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="BrioTask">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
+<style>
+/* Concepto: landing oscura con un Núcleo de cinco anillos (uno por módulo) y un panel real debajo.
+   Identidad del ebook: Silencio (calma, tinta), Honor (oro), Fuego (brasa). */
+:root{
+  --bg:#0a0b10; --bg-2:#10121a; --bg-3:#161925; --line:#252936;
+  --fg:#ecebe7; --mute:#9296aa;
+  --ember:#ff6a2b; --gold:#f6bd52; --ok:#46c48b;
+  --glow:rgba(255,106,43,.28); --glint:rgba(255,206,150,.22);
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+  --c1:#ff6a2b; --c2:#5aa2ff; --c3:#b48cff; --c4:#f6bd52;
+  --f-display:'Cinzel',Georgia,'Times New Roman',serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-accent:'Cormorant Garamond',Georgia,serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eceef3; --bg-2:#ffffff; --bg-3:#f3f4f9; --line:#d8dbe6;
+  --fg:#14161e; --mute:#5b5f74;
+  --ember:#e0490c; --gold:#a66606; --ok:#12875a;
+  --glow:rgba(224,73,12,.18); --glint:rgba(255,150,70,.3);
+  --shadow:0 20px 50px rgba(20,22,40,.12);
+  --c1:#e0490c; --c2:#1f6fd6; --c3:#7a4fd0; --c4:#a66606;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:.03em;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-family:var(--f-display);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.accent{font-family:var(--f-accent);font-style:italic;font-weight:600;color:var(--gold);letter-spacing:0}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.brand svg{width:34px;height:34px;color:var(--fg);flex:none}
+.word{font-family:var(--f-display);font-weight:700;letter-spacing:.2em;font-size:15px}
+.word b{font-weight:500;color:var(--gold)}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:13px;color:var(--mute)}
+.nav-links a{color:inherit;text-decoration:none}
+.nav-links a:hover{color:var(--fg)}
+.icon-btn{border:1px solid var(--line);background:var(--bg-2);border-radius:10px;width:36px;height:36px;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font-weight:600;font-size:14px;letter-spacing:.02em;text-decoration:none;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--ember),var(--gold));color:#1a0d02;box-shadow:0 10px 30px var(--glow)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.btn:hover{transform:translateY(-1px)}
+
+/* HERO */
+.hero{padding-block:56px 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.06;margin-block:16px 18px}
+.hero .lead{color:var(--mute);max-width:46ch;font-size:16px}
+.modcard{margin-top:26px;border:1px solid var(--line);background:var(--bg-2);border-radius:16px;padding:18px 20px;max-width:480px;min-height:116px}
+.modcard h3{font-size:19px;margin-bottom:6px}
+.modcard p{color:var(--mute);font-size:14px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nucleus{position:relative;width:100%;max-width:470px;margin-inline:auto}
+.nucleus::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(10px)}
+.nucleus svg{position:relative;width:100%;height:auto;display:block;overflow:visible}
+.ring{transform-origin:50% 50%;transform-box:view-box;animation:spin var(--dur) linear infinite;animation-delay:var(--off)}
+.ring:nth-child(even){animation-direction:reverse}
+.ring .r-line{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 7}
+.ring .hit{fill:none;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
+.ring .node{fill:var(--mute);transition:fill .3s}
+.ring.sel .r-line{stroke:url(#gRing);stroke-width:2.5;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--ember))}
+.ring.sel .node{fill:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}
+.ring:hover .r-line{stroke:var(--gold)}
+.core{animation:pulse 3.6s ease-in-out infinite;transform-origin:50% 50%;transform-box:fill-box}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--bg-2);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--mute);transition:.25s}
+.chip[aria-pressed="true"]{color:#1a0d02;background:linear-gradient(135deg,var(--ember),var(--gold));border-color:transparent;box-shadow:0 6px 20px var(--glow)}
+.hint{text-align:center;font-size:12px;color:var(--mute);margin-top:10px}
+
+/* SECTIONS */
+section{padding-block:56px}
+.sec-head{max-width:720px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,3.6vw,40px);margin-block:12px 10px}
+.sec-head p{color:var(--mute)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.value{border:1px solid var(--line);background:var(--bg-2);border-radius:16px;padding:22px}
+.value h3{font-size:20px;margin-bottom:8px}
+.value p{color:var(--mute);font-size:14px}
+.value .tag{font-family:var(--f-accent);font-style:italic;font-size:18px;color:var(--gold);display:block;margin-bottom:10px}
+
+/* APP */
+.app-shell{border:1px solid var(--line);border-radius:22px;background:var(--bg-2);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.app-shell::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--ember),var(--gold),transparent);opacity:.8}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:640px}
+.side{background:var(--bg);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.side .brand{padding:2px 8px}
+.grp{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding:0 10px 8px;font-weight:600}
+.nav-list{display:flex;flex-direction:column;gap:3px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;border-radius:12px;padding:10px 12px;text-align:left;font-size:14px;color:var(--mute);position:relative;overflow:hidden;transition:background .25s,color .25s}
+.nav-item svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-item:hover{background:var(--bg-3);color:var(--fg)}
+.nav-item .count{margin-left:auto;font-size:11.5px;font-weight:600;background:var(--bg-3);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.nav-item.active{color:var(--fg);background:linear-gradient(90deg,var(--glow),transparent 90%)}
+.nav-item.active::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:linear-gradient(var(--ember),var(--gold));box-shadow:0 0 12px var(--ember)}
+.nav-item.active svg{color:var(--gold)}
+.nav-item::after,.glint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,var(--glint) 50%,transparent 62%);transform:translateX(-130%)}
+.proj{display:flex;flex-direction:column;gap:10px;padding:0 10px}
+.proj-row{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px;font-size:13px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.proj-row .bar{grid-column:2/4;height:4px;border-radius:4px;background:var(--bg-3);overflow:hidden}
+.proj-row .bar i{display:block;height:100%;border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.proj-row span:last-child{font-size:11.5px;font-variant-numeric:tabular-nums}
+.side-foot{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;background:var(--bg-2)}
+.side-foot b{display:block;font-size:13px}
+.side-foot small{color:var(--mute);font-size:11.5px}
+
+.main{padding:22px 26px 28px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.topbar h3{font-size:24px}
+.topbar small{display:block;color:var(--mute);font-size:12.5px;font-family:var(--f-body);letter-spacing:0;margin-top:2px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.reto{border:1px solid var(--line);background:var(--bg-3);border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.reto.on{border-color:var(--ember);box-shadow:0 0 0 3px var(--glow);color:var(--gold)}
+.addform{display:flex;gap:8px;flex-wrap:wrap}
+.addform input,.addform select,.field{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;font-size:13.5px;min-width:0}
+.addform input{flex:1 1 220px}
+.addform button{border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:13.5px;background:linear-gradient(135deg,var(--ember),var(--gold));color:#1a0d02}
+.card{border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.glint.shine::after{animation:glint .9s ease-out 1}
+.card-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.list{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg-2);border-radius:13px;padding:11px 13px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.task:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));transform:translateX(2px)}
+.chk{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--mute);background:transparent;display:grid;place-items:center;flex:none;padding:0;transition:.25s}
+.chk svg{width:15px;height:15px;stroke:#1a0d02;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:.25s}
+.task.done .chk{background:linear-gradient(135deg,var(--ember),var(--gold));border-color:transparent;box-shadow:0 0 14px var(--glow)}
+.task.done .chk svg{opacity:1;transform:scale(1)}
+.tt{display:flex;flex-direction:column;min-width:0;flex:1}
+.ttl{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.task.done .ttl{text-decoration:line-through;color:var(--mute)}
+.meta{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
+.pill{border:1px solid var(--line);background:var(--bg-3);border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:600;flex:none}
+.s-doing{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.s-done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.s-todo{color:var(--mute)}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.ringwrap strong{font-family:var(--f-display);font-size:30px;display:block;line-height:1}
+.ringwrap span{font-size:12.5px;color:var(--mute)}
+.ring-svg{width:96px;height:96px;flex:none}
+.ring-svg .trk{fill:none;stroke:var(--bg-3);stroke-width:9}
+.ring-svg .val{fill:none;stroke:url(#gRing);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.focus h4{font-family:var(--f-accent);font-style:italic;font-size:24px;font-weight:600;margin:0 0 6px;color:var(--gold);line-height:1.15}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.col h4{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:2px 4px 4px;font-family:var(--f-body);font-weight:600}
+.kcard{border:1px solid var(--line);background:var(--bg-2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+.kcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.projgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard h4{display:flex;align-items:center;gap:9px;margin:0 0 4px;font-family:var(--f-display);font-size:16px;letter-spacing:.04em}
+.pcard .big{font-family:var(--f-display);font-size:34px;line-height:1;margin-block:10px 8px}
+.pbar{height:7px;border-radius:7px;background:var(--bg-3);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.env{display:grid;grid-template-columns:110px minmax(0,1fr) 84px;gap:12px;align-items:center;padding-block:9px;border-bottom:1px solid var(--line);font-size:13.5px}
+.env:last-child{border-bottom:0}
+.env input[type=range]{width:100%;accent-color:var(--ember)}
+.env output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.stack{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--bg-3);margin-block:6px 14px}
+.stack i{display:block;height:100%;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:6px}
+.stat strong{font-family:var(--f-display);font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--fg),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end;height:260px;padding-top:6px}
+.colb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;min-width:0;font-size:12px;color:var(--mute)}
+.colb output{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;font-size:12.5px}
+.colb .bar{width:100%;max-width:68px;height:0;border-radius:10px 10px 4px 4px;position:relative;overflow:hidden;transition:height 1s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i,0)*90ms);box-shadow:0 0 24px var(--glow)}
+.colb .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);transform:translateY(120%)}
+.colb em{font-style:normal;text-align:center;overflow-wrap:anywhere}
+@keyframes riseglint{0%{transform:translateY(120%)}60%,100%{transform:translateY(-120%)}}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:170px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:12px;color:var(--mute)}
+.bars i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:var(--bg-3);border:1px solid var(--line);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.bars .today i{background:linear-gradient(var(--gold),var(--ember));border-color:transparent;box-shadow:0 0 18px var(--glow)}
+.bars b{color:var(--fg);font-variant-numeric:tabular-nums}
+textarea.field{width:100%;min-height:84px;resize:vertical}
+.note{font-size:12px;color:var(--mute)}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.danger{border-color:var(--ember)!important;color:var(--ember)!important}
+.row-btns input[type=file]{flex:1 1 240px}
+
+/* LOGOS */
+.lockup{display:flex;align-items:center;gap:28px;border:1px solid var(--line);background:linear-gradient(135deg,var(--bg-2),var(--bg-3));border-radius:22px;padding:28px 34px;margin-bottom:18px;position:relative;overflow:hidden}
+.lockup svg{width:200px;height:200px;max-width:100%;flex:none;color:var(--fg);filter:drop-shadow(0 0 24px var(--glow))}
+.lockup .big{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,54px);letter-spacing:.2em;line-height:1}
+.lockup .big b{color:var(--gold);font-weight:500}
+.lockup .accent{display:block;margin-top:12px;font-size:clamp(20px,3vw,30px)}
+.lockup .note{margin-top:10px;max-width:46ch}
+
+/* PRECIO */
+.price{border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--bg-2),var(--bg-3));padding:36px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
+.price h2{font-size:clamp(26px,3.6vw,40px);margin-block:12px}
+.price ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--mute)}
+.price li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:12px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--ember),var(--gold))}
+footer{border-top:1px solid var(--line);padding-block:30px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+
+/* chispas */
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--ember);pointer-events:none;z-index:90;animation:spark .8s ease-out forwards}
+
+
+/* ajustes v3 */
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+.nav .btn{white-space:nowrap}
+.icon-btn{width:40px;height:40px}.btn,.nav-item,.addform input,.addform select,.addform button{min-height:40px}
+.chk{width:36px;height:36px}.chk svg{width:18px;height:18px}
+.pill,.chip,.reto{min-height:36px;display:inline-flex;align-items:center}
+@media (pointer:coarse){.chk,.icon-btn{width:44px;height:44px}.pill,.chip,.reto{min-height:40px}.btn,.nav-item,.addform input,.addform select,.addform button{min-height:44px}}
+@media (max-width:520px){.word{font-size:13px;letter-spacing:.14em}.nav .wrap{gap:10px}.nav .btn{padding:9px 14px!important;font-size:13px}.brand svg{width:30px;height:30px}}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.who ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:14px;display:grid;gap:8px}
+details.faq{border:1px solid var(--line);background:var(--bg-2);border-radius:14px;padding:0 18px}
+details.faq+details.faq{margin-top:10px}
+.faq summary{cursor:pointer;padding:14px 0;min-height:48px;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--gold)}
+.faq[open] summary::after{content:"\2212"}
+.faq p{color:var(--mute);font-size:14px;padding-bottom:16px}
+@media (max-width:980px){.who{grid-template-columns:1fr}}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes glint{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+@media (max-width:980px){
+  .hero .wrap,.price{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}
+  .app{grid-template-columns:1fr}
+  .side{border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .side .nav-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .nav-item{white-space:nowrap;width:auto;flex:none}
+  .side .proj,.side .grp,.side-foot{display:none}
+  .split,.kanban,.projgrid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav .icon-btn:first-of-type{margin-left:auto}
+  .main{padding:18px 16px 22px}
+  .env{grid-template-columns:90px minmax(0,1fr) 72px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{gap:8px}
+  .price{padding:24px}
+  .lockup{flex-direction:column;text-align:center;padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gEmber" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffc857"/></linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#f6bd52"/></linearGradient>
+    <radialGradient id="gCore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a1a14"/><stop offset="1" stop-color="#0d0c11"/></radialGradient>
+    <linearGradient id="gFold" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffa04d"/><stop offset="1" stop-color="#ffe6ad"/></linearGradient>
+    <g id="plane-shape">
+      <path d="M50 3C47 10 45.5 22 45.5 34L3 68L3 77L45 64L45 80L28 92L28 98L50 91Z" fill="url(#gEmber)"/>
+      <path d="M50 3C53 10 54.5 22 54.5 34L97 68L97 77L55 64L55 80L72 92L72 98L50 91Z" fill="url(#gFold)"/>
+      <path d="M50 3L50 91" stroke="#000" stroke-opacity=".22" stroke-width="1.1" fill="none"/>
+    </g>
+    <symbol id="logo-avion-s" viewBox="0 0 100 100">
+      <g transform="translate(50 50) scale(1.04) translate(9.546 -80.257) rotate(45)"><use href="#plane-shape"/></g>
+    </symbol>
+    <symbol id="logo-avion" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="url(#gRing)" stroke-width="1.6" opacity=".55"/>
+      <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 4" opacity=".4"/>
+      <g transform="translate(50 50) scale(.74) translate(9.546 -80.257) rotate(45)"><use href="#plane-shape"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="BrioTask, inicio">
+      <svg class="js-logo" viewBox="0 0 100 100"><use href="#logo-avion-s"/></svg>
+      <span class="word">BRIO<b>TASK</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#metodo">Método</a><a href="#panel">Panel</a><a href="#para-quien">Para quién</a><a href="#acceso">Acceso</a><a href="#faq">Preguntas</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+        <a class="btn btn-primary" href="#acceso" style="padding:9px 18px">Comprar · 19 €</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Para quien lleva varios proyectos a la vez</span>
+      <h1>Todos tus proyectos. <span class="accent">Un solo núcleo.</span></h1>
+      <p class="lead">Tareas, proyectos y dinero en una sola pantalla, sin cuentas ni suscripciones. Tus datos se quedan en tu navegador.</p>
+      <div class="modcard" aria-live="polite">
+        <h3 id="modTitle">Hoy</h3>
+        <p id="modText"></p>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-primary" id="modGo" type="button">Probar en el panel</button>
+        <a class="btn btn-ghost" href="#metodo">Cómo funciona</a>
+        <a class="btn btn-ghost" href="#acceso">Ver precio</a>
+      </div>
+    </div>
+    <div>
+      <div class="nucleus">
+        <svg viewBox="0 0 400 400" role="img" aria-label="Núcleo de BrioTask con cinco anillos, uno por módulo" id="nucSvg"></svg>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="hint">Toca un anillo para cambiar de módulo</p>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Método</span>
+      <h2>Tres ideas guían cada pantalla</h2>
+      <p>Menos ruido y más cierre. Así está pensado cada módulo del panel.</p>
+    </div>
+    <div class="values">
+      <div class="value glint" style="position:relative;overflow:hidden;--d:0s"><span class="tag">Foco</span><h3>Solo lo de hoy</h3><p>La vista Hoy esconde el resto. Ves lo que toca, sin ruido, y decides por dónde empezar.</p></div>
+      <div class="value glint" style="position:relative;overflow:hidden;--d:1.2s"><span class="tag">Compromiso</span><h3>Lo prometido se cierra</h3><p>Cada tarea pasa de pendiente a en curso y a hecha. Lo que marcas queda marcado y cuenta en tu revisión semanal.</p></div>
+      <div class="value glint" style="position:relative;overflow:hidden;--d:2.4s"><span class="tag">Ritmo</span><h3>El avance se nota</h3><p>Cada tarea que cierras enciende un destello y sube el anillo de progreso. Verlo avanzar mantiene el ritmo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Panel interactivo</span>
+      <h2>Pruébalo ahora, tal como lo usarías</h2>
+      <p>Marca tareas, añade las tuyas, reparte un ingreso en sobres y lanza el reto de 60 segundos. Es una demo: los datos son de ejemplo y no se guardan al cerrar.</p>
+    </div>
+    <div class="app-shell">
+      <div class="app">
+        <aside class="side" aria-label="Menú del panel">
+          <div class="brand"><svg class="js-logo" viewBox="0 0 100 100"><use href="#logo-avion-s"/></svg><span class="word">BRIO<b>TASK</b></span></div>
+          <div><div class="grp">Espacio</div><div class="nav-list" id="navList"></div></div>
+          <div><div class="grp">Proyectos</div><div class="proj" id="projList"></div></div>
+          <div class="side-foot" id="sideFoot"></div>
+        </aside>
+        <div class="main" id="main"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="para-quien">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Para quién es</span><h2>Hecho para quien lleva varios negocios a la vez</h2></div>
+    <div class="who">
+      <div class="value"><h3>Es para ti si</h3><ul><li>Llevas dos o más proyectos o negocios a la vez.</li><li>Quieres ver tareas y dinero en un solo sitio.</li><li>Prefieres pagar una vez y no crear cuentas.</li></ul></div>
+      <div class="value"><h3>No es para ti si</h3><ul><li>Necesitas trabajar en equipo en tiempo real.</li><li>Quieres que se sincronice solo entre varios dispositivos.</li><li>Buscas bases de datos libres a medida.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="autor">
+  <div class="wrap" style="max-width:760px">
+    <span class="eyebrow">Quién está detrás</span>
+    <h2 style="margin-block:12px">Hecho por alguien que lleva varios proyectos a la vez</h2>
+    <p style="color:var(--mute)">Soy Mauro. Llevo varios proyectos a la vez y ninguna herramienta me dejaba ver tareas y dinero en un mismo sitio sin cuentas ni suscripciones. Así que hice BrioTask para mí y ahora la comparto contigo. Si tienes cualquier duda, me lees directamente en <a href="mailto:hola@briotask.es" style="color:var(--gold)">hola@briotask.es</a>.</p>
+  </div>
+</section>
+
+<section id="acceso">
+  <div class="wrap">
+    <div class="price glint" style="--d:0s">
+      <div>
+        <span class="eyebrow">Acceso</span>
+        <h2>Pago único. <span class="accent">Para siempre.</span></h2>
+        <p style="color:var(--mute)">Sin suscripción, sin cuentas y sin cuotas mensuales. Pagas una vez y la app es tuya.</p>
+      </div>
+      <ul>
+        <li>Los cinco módulos: Hoy, Tareas, Proyectos, Dinero y Revisión</li>
+        <li>Se instala como app en el móvil y el ordenador</li>
+        <li>Tus datos se guardan en tu propio navegador</li>
+        <li>Exportas tus datos a CSV cuando quieras</li>
+        <li>Garantía de 14 días: si no es para ti, te devuelvo el dinero</li>
+      </ul>
+      <div class="buybox" style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:24px">
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <strong style="font-family:Cinzel,serif;font-size:44px;line-height:1">19 €</strong>
+          <span style="color:var(--mute);font-size:13px;letter-spacing:.12em;text-transform:uppercase">Pago único</span>
+        </div>
+        <a class="btn btn-primary" id="buyBtn" href="https://buy.stripe.com/bJeeVc0ro42p8mj9bNbQY00" rel="noopener" style="padding:15px 30px;font-size:16px">Comprar BrioTask</a>
+        <a class="btn btn-ghost" href="#panel">Probar antes la demo</a>
+        <small style="flex-basis:100%;color:var(--mute)">Pago seguro con Stripe · Pago único · Garantía de 14 días</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de decidir</h2></div>
+    <details class="faq"><summary>¿Cómo la instalo en el iPhone?</summary><p>Ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». En Android y en ordenador, usa el botón «Instalar» que ofrece el navegador.</p></details>
+    <details class="faq"><summary>¿Funciona sin internet?</summary><p>Sí. Tras abrirla una vez con conexión, queda guardada en tu dispositivo y funciona sin internet.</p></details>
+    <details class="faq"><summary>¿Cómo paso mis datos a otro móvil u ordenador?</summary><p>En Datos, descarga el CSV y súbelo en la app del otro dispositivo con Importar.</p></details>
+    <details class="faq"><summary>¿Qué pasa si borro los datos del navegador?</summary><p>Se borran también tus tareas, porque viven solo en tu dispositivo. Descarga una copia CSV de vez en cuando para estar tranquilo.</p></details>
+    <details class="faq"><summary>¿Cómo pago y es seguro?</summary><p>El pago lo gestiona Stripe, la misma plataforma que usan miles de tiendas. Yo nunca veo los datos de tu tarjeta. Pagas una sola vez y recibes el recibo por email.</p></details>
+    <details class="faq"><summary>¿Cómo funciona la garantía de 14 días?</summary><p>Si en 14 días sientes que no es para ti, escríbeme a hola@briotask.es y te devuelvo el importe completo, sin preguntas.</p></details>
+    <details class="faq"><summary>¿Recibo factura?</summary><p>Sí. Escríbeme a hola@briotask.es con tus datos de facturación y te la envío.</p></details>
+    <details class="faq"><summary>¿Tendré actualizaciones?</summary><p>Sí, las mejoras de BrioTask están incluidas en tu pago único, sin coste adicional.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="word">BRIO<b>TASK</b></span><a href="mailto:hola@briotask.es" style="color:inherit">hola@briotask.es</a><span><a href="legal.html#aviso" style="color:inherit">Aviso legal</a> · <a href="legal.html#privacidad" style="color:inherit">Privacidad</a> · <a href="legal.html#terminos" style="color:inherit">Términos</a> · <a href="legal.html#devoluciones" style="color:inherit">Devoluciones</a></span></div>
+</footer>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--bg-2);border:1px solid var(--gold);color:var(--fg);padding:10px 18px;border-radius:12px;font-size:13.5px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+
+  var MODS=[
+    {id:'hoy',n:'Hoy',d:'Tu día, ordenado antes de empezar. Ves solo lo que toca hoy y por dónde empezar.',
+      ic:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'},
+    {id:'tareas',n:'Tareas',d:'Lo que se hace, se entrega y se marca. Tablero con pendiente, en curso y hecho.',
+      ic:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'},
+    {id:'proyectos',n:'Proyectos',d:'Todos tus negocios en una vista, cada uno con su avance real.',
+      ic:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>'},
+    {id:'dinero',n:'Dinero',d:'Cada euro con su sobre. Repartes el ingreso y ves cuánto va a cada cosa.',
+      ic:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>'},
+    {id:'revision',n:'Revisión',d:'Cierras la semana sabiendo qué funcionó y qué toca ajustar.',
+      ic:'<path d="M5 20V10M12 20V4M19 20v-7"/>'}
+  ];
+  var PROJ=[
+    {id:'tienda',n:'Tienda online',c:'--c1'},
+    {id:'libro',n:'Agencia y clientes',c:'--c2'},
+    {id:'canal',n:'Contenido y redes',c:'--c3'},
+    {id:'software',n:'Producto digital',c:'--c4'}
+  ];
+  var ST={todo:'Pendiente',doing:'En curso',done:'Hecha'};
+  var S={
+    mod:'hoy', view:'hoy', logo:'avion', income:1850,
+    tasks:[
+      {id:1,t:'Publicar la ficha del producto nuevo',p:'tienda',s:'doing',today:true,due:'Hoy'},
+      {id:2,t:'Enviar la propuesta al cliente',p:'libro',s:'todo',today:true,due:'Hoy'},
+      {id:3,t:'Programar las publicaciones de la semana',p:'canal',s:'todo',today:true,due:'Hoy'},
+      {id:4,t:'Definir las funciones de la versión 1',p:'software',s:'doing',today:true,due:'Hoy'},
+      {id:5,t:'Responder los pedidos pendientes',p:'tienda',s:'done',today:true,due:'Hoy'},
+      {id:6,t:'Preparar la factura del mes',p:'libro',s:'todo',today:false,due:'Lun'},
+      {id:7,t:'Grabar el vídeo de la semana',p:'canal',s:'todo',today:false,due:'Mié'},
+      {id:8,t:'Probar la beta con tres usuarios',p:'software',s:'done',today:false,due:'Ayer'}
+    ],
+    env:[
+      {n:'Fijos',p:40,c:'--c1'},{n:'Ahorro',p:20,c:'--c2'},{n:'Inversión',p:15,c:'--c3'},
+      {n:'Material',p:10,c:'--c4'},{n:'Personal',p:15,c:'--ok'}
+    ],
+    week:[4,6,3,7,5,2,0],
+    ch:{on:false,left:60,n:0,timer:null}
+  };
+  var nextId=100;
+  S.notes={r1:'',r2:''};S.csvIn='';S.confirm=null;
+  var DEF=JSON.stringify({tasks:S.tasks,env:S.env,week:S.week,income:S.income});
+  var KEY='briotask-demo-v1',canSave=true,lastSave=null;
+
+  /* ---------- Guardado y CSV ---------- */
+  function norm(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim()}
+  function projId(v){var n=norm(v);var p=PROJ.filter(function(x){return norm(x.id)===n||norm(x.n)===n})[0];return (p||PROJ[0]).id}
+  function stId(v){var n=norm(v);return (n==='en curso'||n==='doing')?'doing':(n==='hecha'||n==='hecho'||n==='done')?'done':'todo'}
+  /* Demo: no se guarda ni se exporta nada (la app completa es de pago) */
+  function save(){}
+  function navDatos(){return ''}
+  var proj=function(id){return PROJ.filter(function(p){return p.id===id})[0]};
+  var eur=function(n){return n.toLocaleString('es-ES',{maximumFractionDigits:0})+' €'};
+  var todayIdx=(new Date().getDay()+6)%7;
+
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.opacity=0},2200)}
+  function burst(el){
+    var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    for(var i=0;i<10;i++){
+      var s=document.createElement('span'),a=Math.PI*2*i/10,d=26+Math.random()*26;
+      s.className='spark';s.style.left=x+'px';s.style.top=y+'px';
+      s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
+      document.body.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),850);
+    }
+  }
+
+  /* ---------- Núcleo ---------- */
+  function buildNucleus(){
+    var R=[62,88,114,140,166],DUR=[36,48,60,72,84],h='';
+    h+='<circle cx="200" cy="200" r="46" fill="url(#gCore)" stroke="url(#gRing)" stroke-width="2"/>';
+    MODS.forEach(function(m,i){
+      var r=R[i];
+      h+='<g class="ring" data-mod="'+m.id+'" style="--dur:'+DUR[i]+'s;--off:-'+(i*9)+'s"><circle class="r-line" cx="200" cy="200" r="'+r+'"/><circle class="hit" cx="200" cy="200" r="'+r+'"/><circle class="node" cx="'+(200+r)+'" cy="200" r="'+(i===0?6:7)+'"/></g>';
+    });
+    h+='<g class="core"><svg x="172" y="172" width="56" height="56" viewBox="0 0 100 100" class="js-logo" style="color:var(--fg)"><use href="#logo-avion-s"/></svg></g>';
+    $('#nucSvg').innerHTML=h;
+    $('#chips').innerHTML=MODS.map(function(m){return '<button class="chip" type="button" data-mod="'+m.id+'">'+m.n+'</button>'}).join('');
+  }
+  function selectMod(id){
+    S.mod=id;var m=MODS.filter(function(x){return x.id===id})[0];
+    $$('.ring').forEach(function(r){r.classList.toggle('sel',r.getAttribute('data-mod')===id)});
+    $$('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-mod')===id)});
+    $('#modTitle').textContent=m.n;$('#modText').textContent=m.d;
+    $('#modGo').textContent='Probar '+m.n+' en el panel';
+  }
+
+  /* ---------- Panel ---------- */
+  function pct(){var d=S.tasks.filter(function(t){return t.s==='done'}).length;return S.tasks.length?Math.round(d/S.tasks.length*100):0}
+  function ringSvg(p,size){
+    var r=40,c=2*Math.PI*r;
+    return '<svg class="ring-svg" viewBox="0 0 100 100" style="width:'+size+'px;height:'+size+'px"><circle class="trk" cx="50" cy="50" r="'+r+'"/><circle class="val" cx="50" cy="50" r="'+r+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-p/100)).toFixed(1)+'"/></svg>';
+  }
+  function renderSide(){
+    var hoy=S.tasks.filter(function(t){return t.today&&t.s!=='done'}).length;
+    var all=S.tasks.filter(function(t){return t.s!=='done'}).length;
+    var counts={hoy:hoy,tareas:all,proyectos:PROJ.length,dinero:S.env.length,revision:''};
+    $('#navList').innerHTML=MODS.map(function(m){
+      return '<button class="nav-item'+(S.view===m.id?' active':'')+'" type="button" data-view="'+m.id+'"><svg viewBox="0 0 24 24">'+m.ic+'</svg><span>'+m.n+'</span>'+(counts[m.id]!==''?'<span class="count">'+counts[m.id]+'</span>':'')+'</button>';
+    }).join('')+navDatos();
+    $('#projList').innerHTML=PROJ.map(function(p){
+      var ts=S.tasks.filter(function(t){return t.p===p.id}),d=ts.filter(function(t){return t.s==='done'}).length,v=ts.length?Math.round(d/ts.length*100):0;
+      return '<div class="proj-row"><i class="dot" style="background:var('+p.c+')"></i><span>'+esc(p.n)+'</span><span>'+v+'%</span><div class="bar"><i style="width:'+v+'%;background:var('+p.c+')"></i></div></div>';
+    }).join('');
+    $('#sideFoot').innerHTML=ringSvg(pct(),46)+'<div><b>Semana al '+pct()+'%</b><small>'+S.tasks.filter(function(t){return t.s==='done'}).length+' tareas hechas</small></div>';
+  }
+  function taskRow(t,i){
+    var p=proj(t.p);
+    return '<div class="task glint'+(t.s==='done'?' done':'')+(S.shine===t.id?' shine':'')+'" style="--d:'+((i%6)*0.8)+'s"><button class="chk" type="button" data-act="toggle" data-id="'+t.id+'" aria-pressed="'+(t.s==='done')+'" aria-label="Marcar como hecha: '+esc(t.t)+'"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button><div class="tt"><span class="ttl">'+esc(t.t)+'</span><span class="meta"><i class="dot" style="background:var('+p.c+')"></i>'+esc(p.n)+' · '+esc(t.due)+'</span></div><button class="pill s-'+t.s+'" type="button" data-act="cycle" data-id="'+t.id+'">'+ST[t.s]+'</button></div>';
+  }
+  function topbar(title,sub){
+    var ch=S.ch,label=ch.on?('Reto · '+ch.left+' s · '+ch.n+' hechas'):'Reto de 60 s';
+    return '<div class="topbar"><div><h3>'+title+'</h3><small>'+sub+'</small></div><div class="tools"><button class="reto'+(ch.on?' on':'')+'" id="retoBtn" type="button" data-act="reto">'+label+'</button></div></div>'+
+      '<form class="addform" id="addForm"><input id="newTask" type="text" placeholder="Añadir una tarea y pulsar Intro" aria-label="Nueva tarea" maxlength="80" autocomplete="off"><select id="newProj" aria-label="Proyecto">'+PROJ.map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join('')+'</select><button type="submit">Añadir</button></form>';
+  }
+  function viewHoy(){
+    var list=S.tasks.filter(function(t){return t.today}),done=list.filter(function(t){return t.s==='done'}).length;
+    var p=list.length?Math.round(done/list.length*100):0,first=list.filter(function(t){return t.s!=='done'})[0];
+    var d=new Date(),h=d.getHours(),g=h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches';
+    var fecha=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});fecha=fecha.charAt(0).toUpperCase()+fecha.slice(1);
+    return topbar(g,fecha)+'<div class="split"><div class="card"><div class="card-title">Tareas de hoy</div><div class="list">'+(list.map(taskRow).join('')||'<p class="note">No hay tareas para hoy. Añade una arriba.</p>')+'</div></div><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><div class="card glint"><div class="card-title">Progreso de hoy</div><div class="ringwrap">'+ringSvg(p,96)+'<div><strong>'+p+'%</strong><span>'+done+' de '+list.length+' hechas</span></div></div></div><div class="card glint focus" style="--d:1.6s"><div class="card-title">Siguiente paso</div>'+(first?'<h4>'+esc(first.t)+'</h4><span class="note">'+esc(proj(first.p).n)+'</span>':'<h4>Día cerrado.</h4><span class="note">Todo lo de hoy está hecho.</span>')+'</div></div></div>';
+  }
+  function viewTareas(){
+    var cols=['todo','doing','done'];
+    return topbar('Tareas','Pulsa el estado de una tarjeta para avanzarla')+'<div class="kanban">'+cols.map(function(c){
+      var ts=S.tasks.filter(function(t){return t.s===c});
+      return '<div class="col"><h4><span>'+ST[c]+'</span><span>'+ts.length+'</span></h4>'+ts.map(function(t,i){
+        var p=proj(t.p);
+        return '<div class="kcard glint'+(S.shine===t.id?' shine':'')+'" style="--d:'+((i+c.length)%5)*0.9+'s"><span class="ttl" style="'+(c==='done'?'text-decoration:line-through;color:var(--mute)':'')+'">'+esc(t.t)+'</span><div class="row"><span class="meta"><i class="dot" style="background:var('+p.c+')"></i>'+esc(p.n)+'</span><button class="pill s-'+t.s+'" type="button" data-act="cycle" data-id="'+t.id+'">'+(c==='done'?'Reabrir':'Avanzar')+'</button></div></div>';
+      }).join('')+'</div>';
+    }).join('')+'</div>';
+  }
+  function viewProyectos(){
+    return topbar('Proyectos','Avance calculado con sus tareas')+'<div class="projgrid">'+PROJ.map(function(p,i){
+      var ts=S.tasks.filter(function(t){return t.p===p.id}),d=ts.filter(function(t){return t.s==='done'}).length,v=ts.length?Math.round(d/ts.length*100):0;
+      var nx=ts.filter(function(t){return t.s!=='done'})[0];
+      return '<div class="card pcard glint" style="--d:'+i*0.9+'s"><h4><i class="dot" style="background:var('+p.c+')"></i>'+esc(p.n)+'</h4><div class="big">'+v+'%</div><div class="pbar"><i style="width:'+v+'%;background:var('+p.c+')"></i></div><p class="note" style="margin-top:10px">'+d+' de '+ts.length+' tareas hechas</p><p class="note">'+(nx?'Siguiente: '+esc(nx.t):'Todo cerrado')+'</p></div>';
+    }).join('')+'</div>';
+  }
+  var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tween(el,to,fmt,dur){
+    if(!el)return;
+    var from=el._v||0;el._v=to;cancelAnimationFrame(el._r);
+    if(REDUCED||from===to){el.textContent=fmt(to);return}
+    var t0=performance.now(),d=dur||1100;
+    (function f(t){
+      var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
+      el.textContent=fmt(from+(to-from)*e);
+      if(k<1)el._r=requestAnimationFrame(f);
+    })(t0);
+  }
+  function viewDinero(){
+    var stats=[['Ingreso','st0'],['Asignado','st1'],['Ahorro e inversión','st2'],['Sin asignar','st3']];
+    return topbar('Dinero','Estadísticas del reparto en tiempo real')+
+      '<div class="card"><div class="card-title">Ingreso a repartir</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input class="field" id="income" type="number" min="0" step="50" value="'+S.income+'" aria-label="Ingreso en euros" style="width:150px"><span class="note">euros este mes</span></div></div>'+
+      '<div class="stats">'+stats.map(function(s,i){return '<div class="card glint stat" style="--d:'+(i*0.8)+'s"><span>'+s[0]+'</span><strong id="'+s[1]+'">0 €</strong></div>'}).join('')+'</div>'+
+      '<div class="card"><div class="card-title">Reparto por sobre</div><div class="cols">'+S.env.map(function(e,i){
+        return '<div class="colb" style="--i:'+i+'"><output id="cv'+i+'">0 €</output><div class="bar" id="cb'+i+'" style="background:linear-gradient(0deg,var('+e.c+'),color-mix(in srgb,var('+e.c+') 55%,#fff))"></div><em>'+esc(e.n)+'</em></div>';
+      }).join('')+'</div></div>'+
+      '<div class="card"><div class="card-title">Ajusta los porcentajes</div>'+S.env.map(function(e,i){
+        return '<div class="env"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var('+e.c+')"></i>'+esc(e.n)+'</span><input type="range" min="0" max="100" value="'+e.p+'" data-env="'+i+'" aria-label="Porcentaje para '+esc(e.n)+'"><output id="eo'+i+'"></output></div>';
+      }).join('')+'<p class="note" id="free" style="margin-top:10px"></p></div>';
+  }
+  function updateMoney(first){
+    if(!$('#st0'))return;
+    var sum=S.env.reduce(function(a,e){return a+e.p},0),inc=S.income,fmt=function(n){return eur(Math.round(n))};
+    if(first)void $('#main').offsetHeight;
+    tween($('#st0'),inc,fmt);
+    tween($('#st1'),inc*sum/100,fmt);
+    tween($('#st2'),inc*(S.env[1].p+S.env[2].p)/100,fmt);
+    tween($('#st3'),inc*Math.max(0,100-sum)/100,fmt);
+    var mx=Math.max(40,Math.max.apply(null,S.env.map(function(e){return e.p})));
+    S.env.forEach(function(e,i){
+      var b=$('#cb'+i);if(b)b.style.height=Math.max(5,Math.round(e.p/mx*190))+'px';
+      tween($('#cv'+i),inc*e.p/100,fmt);
+      var o=$('#eo'+i);if(o)o.textContent=e.p+'%';
+    });
+    var f=$('#free');
+    f.textContent=sum===100?'Todo el ingreso está asignado.':sum<100?'Sin asignar: '+(100-sum)+'% ('+eur(inc*(100-sum)/100)+')':'Te pasas un '+(sum-100)+'%. Baja algún sobre.';
+    f.style.color=sum>100?'var(--ember)':'';
+    if(first)setTimeout(function(){$$('.colb').forEach(function(c){c.style.setProperty('--i',0)})},1500);
+  }
+  function viewDineroOld(){
+    return topbar('Dinero','Reparte el ingreso en sobres')+'<div class="card"><div class="card-title">Ingreso a repartir</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input class="field" id="income" type="number" min="0" step="50" value="'+S.income+'" aria-label="Ingreso en euros" style="width:150px"><span class="note">euros este mes</span></div></div><div class="card"><div class="card-title">Sobres</div><div class="stack" id="stack"></div>'+S.env.map(function(e,i){
+      return '<div class="env"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var('+e.c+')"></i>'+esc(e.n)+'</span><input type="range" min="0" max="100" value="'+e.p+'" data-env="'+i+'" aria-label="Porcentaje para '+esc(e.n)+'"><output id="eo'+i+'"></output></div>';
+    }).join('')+'<p class="note" id="free" style="margin-top:10px"></p></div>';
+  }
+  function updateMoneyOld(){
+    var sum=S.env.reduce(function(a,e){return a+e.p},0);
+    var st=$('#stack');if(!st)return;
+    st.innerHTML=S.env.map(function(e){return '<i style="width:'+Math.min(e.p,100)+'%;background:var('+e.c+')"></i>'}).join('');
+    S.env.forEach(function(e,i){var o=$('#eo'+i);if(o)o.textContent=e.p+'% · '+eur(S.income*e.p/100)});
+    var f=$('#free');
+    f.textContent=sum===100?'Todo el ingreso está asignado.':sum<100?'Sin asignar: '+(100-sum)+'% ('+eur(S.income*(100-sum)/100)+')':'Te pasas un '+(sum-100)+'%. Baja algún sobre.';
+    f.style.color=sum>100?'var(--ember)':'';
+  }
+  function viewRevision(){
+    var days=['L','M','X','J','V','S','D'],w=S.week.slice();
+    var doneToday=S.tasks.filter(function(t){return t.s==='done'}).length;
+    w[todayIdx]=S.week[todayIdx]+doneToday;
+    var max=Math.max.apply(null,w.concat([1])),tot=w.reduce(function(a,b){return a+b},0);
+    return topbar('Revisión semanal','Tareas cerradas por día')+'<div class="card glint"><div class="card-title">Esta semana · '+tot+' tareas cerradas</div><div class="bars">'+w.map(function(v,i){
+      return '<div class="'+(i===todayIdx?'today':'')+'"><b>'+v+'</b><i style="height:'+Math.max(6,Math.round(v/max*110))+'px"></i>'+days[i]+'</div>';
+    }).join('')+'</div></div><div class="split"><div class="card"><div class="card-title">Qué funcionó</div><textarea class="field" id="r1" placeholder="Escribe lo que salió bien esta semana" aria-label="Qué funcionó">'+esc(S.notes.r1)+'</textarea></div><div class="card"><div class="card-title">Qué ajusto</div><textarea class="field" id="r2" placeholder="Escribe lo que cambias la próxima semana" aria-label="Qué ajusto">'+esc(S.notes.r2)+'</textarea></div></div>';
+  }
+  function renderMain(){
+    var v=S.view,h=v==='hoy'?viewHoy():v==='tareas'?viewTareas():v==='proyectos'?viewProyectos():v==='dinero'?viewDinero():viewRevision();
+    var keep=$('#newTask')?$('#newTask').value:'';
+    $('#main').innerHTML=h;
+    if(v==='dinero')updateMoney(true);
+    if($('#newTask')&&keep)$('#newTask').value=keep;
+  }
+  function renderAll(){save();renderSide();renderMain()}
+
+  function setTask(id,fn){
+    var t=S.tasks.filter(function(x){return x.id===id})[0];if(!t)return;
+    var was=t.s;fn(t);
+    if(was!=='done'&&t.s==='done'){
+      if(S.ch.on)S.ch.n++;
+    }
+  }
+  function endChallenge(){
+    clearInterval(S.ch.timer);var n=S.ch.n;S.ch.on=false;S.ch.left=60;S.ch.n=0;renderMain();
+    toast(n?('Reto terminado: cerraste '+n+(n===1?' tarea':' tareas')+' en 60 segundos'):'Reto terminado: ninguna tarea cerrada. Inténtalo otra vez');
+  }
+  function startChallenge(){
+    if(S.ch.on){endChallenge();return}
+    S.ch.on=true;S.ch.left=60;S.ch.n=0;
+    S.ch.timer=setInterval(function(){
+      S.ch.left--;var b=$('#retoBtn');
+      if(S.ch.left<=0){endChallenge();return}
+      if(b)b.textContent='Reto · '+S.ch.left+' s · '+S.ch.n+' hechas';
+    },1000);
+    renderMain();toast('Reto en marcha: cierra todas las tareas que puedas');
+  }
+
+  /* ---------- Eventos ---------- */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var ring=t.closest&&t.closest('.ring');if(ring){selectMod(ring.getAttribute('data-mod'));return}
+    var chip=t.closest('.chip');if(chip){selectMod(chip.getAttribute('data-mod'));return}
+    if(t.closest('#modGo')){S.view=S.mod;renderAll();$('#panel').scrollIntoView({behavior:'smooth'});return}
+    var nv=t.closest('.nav-item');if(nv){S.view=nv.getAttribute('data-view');renderAll();return}
+    var a=t.closest('[data-act]');
+    if(a){
+      var act=a.getAttribute('data-act'),id=+a.getAttribute('data-id');
+      if(act==='toggle'){var was=S.tasks.filter(function(x){return x.id===id})[0].s;setTask(id,function(k){k.s=k.s==='done'?'todo':'done'});if(was!=='done'){burst(a);S.shine=id}renderAll();S.shine=null}
+      if(act==='cycle'){var w2=S.tasks.filter(function(x){return x.id===id})[0].s;setTask(id,function(k){k.s=k.s==='todo'?'doing':k.s==='doing'?'done':'todo'});if(w2==='doing'){burst(a);S.shine=id}renderAll();S.shine=null}
+      if(act==='reto')startChallenge();
+    }
+  });
+  document.addEventListener('submit',function(e){
+    if(e.target.id!=='addForm')return;
+    e.preventDefault();
+    var v=$('#newTask').value.trim();if(!v)return;
+    if(S.tasks.length>=12){toast('Límite de la demo alcanzado. Con la app completa no hay límite');return}
+    S.tasks.unshift({id:nextId++,t:v,p:$('#newProj').value,s:'todo',today:true,due:'Hoy'});
+    renderAll();var i=$('#newTask');if(i)i.focus();toast('Tarea añadida');
+  });
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.id==='income'){S.income=Math.max(0,+t.value||0);updateMoney();save()}
+    if(t.hasAttribute&&t.hasAttribute('data-env')){S.env[+t.getAttribute('data-env')].p=+t.value;updateMoney();save()}
+    if(t.id==='r1'||t.id==='r2'){S.notes[t.id]=t.value;save()}
+  });
+  $('#themeBtn').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.getAttribute('data-theme')!=='light';
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);store('briotask-landing-theme',n);
+  });
+
+  /* ---------- Inicio ---------- */
+  var th=store('briotask-landing-theme');if(th==='light'||th==='dark')document.documentElement.setAttribute('data-theme',th);
+  buildNucleus();
+  selectMod('hoy');renderAll();
+})();
+</script>
+
+<a class="btn btn-primary stickybuy" href="#acceso">Comprar BrioTask · 19 €</a>
+<style>.stickybuy{display:none}@media (max-width:720px){.stickybuy{display:flex;justify-content:center;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;padding:15px}body{padding-bottom:80px}}</style>
+</body>
+</html>
